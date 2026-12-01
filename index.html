@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tắt Tiếng Thế Giới, Bật Tiếng Chính Mình 🌿</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Trang trí thiên nhiên mềm mại -->
+    <div class="sky-blob blob-1" aria-hidden="true"></div>
+    <div class="sky-blob blob-2" aria-hidden="true"></div>
+    <div class="sky-blob blob-3" aria-hidden="true"></div>
+    <div class="floating-leaves" aria-hidden="true">
+        <span>🍃</span><span>🌸</span><span>✨</span><span>🌿</span><span>☁️</span>
+    </div>
+
+    <!-- Thanh điều hướng siêu dễ thương -->
+    <header class="navbar" id="navbar">
+        <div class="brand" onclick="switchMainTab('silence-section')">
+            <div class="brand-badge">🌱</div>
+            <div class="brand-text">
+                <strong>Tắt Tiếng Thế Giới</strong>
+                <small>Bật Tiếng Chính Mình • 11A13</small>
+            </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Điều hướng chính">
+            <button class="nav-btn active" data-tab="silence-section" onclick="switchMainTab('silence-section')">
+                <span>🧘</span> Khoảng Lặng
+            </button>
+            <button class="nav-btn" data-tab="confess-section" onclick="switchMainTab('confess-section')">
+                <span>💌</span> Góc Tâm Tư
+            </button>
+            <button class="nav-btn" data-tab="leaderboard-section" onclick="switchMainTab('leaderboard-section')">
+                <span>🏆</span> Bảng Xếp Hạng
+            </button>
+            <button class="nav-btn" data-tab="products-section" onclick="switchMainTab('products-section')">
+                <span>🎨</span> Sản Phẩm
+            </button>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <!-- =================================================================
+             MỤC 1: CHẾ ĐỘ KHOẢNG LẶNG + LINH VẬT BÉ MẦM
+             ================================================================= -->
+        <section id="silence-section" class="main-section active">
+            <div class="hero-intro" id="silence-intro">
+                <span class="cute-pill">🌿 Trạm Dừng Tâm Trí Dịu Êm</span>
+                <h1>Cùng Bé Mầm tận hưởng một khoảng lặng nhé!</h1>
+                <p>Chọn số phút bất kỳ, mở bản nhạc cậu thích và tạm cất thế giới ồn ào ra sau cánh cửa.</p>
+            </div>
+
+            <div class="sanctuary-card" id="sanctuary-card">
+                <!-- Thanh trạng thái khi đang chạy -->
+                <div class="focus-banner hidden" id="focus-banner">
+                    <span class="pulse-dot"></span>
+                    <span>Đang khóa không gian Khoảng Lặng — Đừng rời tab nhé!</span>
+                    <span class="distract-pill" id="distraction-badge">Xao nhãng: 0</span>
+                </div>
+
+                <!-- Linh vật Bé Mầm tương tác 4 biểu cảm -->
+                <div class="mascot-zone">
+                    <div class="speech-bubble" id="mascot-speech">
+                        Chào cậu! Hôm nay tụi mình cùng nghỉ ngơi vài phút nha 🌱
+                    </div>
+                    <div class="mascot-wrap" id="mascot-wrap" data-state="idle">
+                        <svg viewBox="0 0 160 150" class="be-mam-svg" aria-label="Linh vật Bé Mầm">
+                            <circle cx="80" cy="86" r="56" fill="#EAF5EB"/>
+                            <g class="sprout-leaves">
+                                <path d="M80 42 C78 20 55 10 44 22 C54 35 70 40 80 42 Z" fill="#7CA185"/>
+                                <path d="M80 42 C82 20 105 10 116 22 C106 35 90 40 80 42 Z" fill="#9BC0A3"/>
+                                <path d="M80 46 L80 34" stroke="#62866A" stroke-width="4" stroke-linecap="round"/>
+                            </g>
+                            <g class="headphones-gear">
+                                <path d="M32 82 A48 48 0 0 1 128 82" fill="none" stroke="#F0A88C" stroke-width="7" stroke-linecap="round"/>
+                                <rect x="23" y="74" width="14" height="28" rx="7" fill="#F0A88C"/>
+                                <rect x="123" y="74" width="14" height="28" rx="7" fill="#F0A88C"/>
+                            </g>
+                            <ellipse cx="80" cy="92" rx="46" ry="42" fill="#FFFDF9" stroke="#D2E4D4" stroke-width="3"/>
+                            <ellipse cx="52" cy="98" rx="9" ry="5.5" fill="#F8B5A2" opacity="0.7"/>
+                            <ellipse cx="108" cy="98" rx="9" ry="5.5" fill="#F8B5A2" opacity="0.7"/>
+                            <g class="face face-idle">
+                                <circle cx="62" cy="86" r="5.5" fill="#3D5242"/>
+                                <circle cx="60.5" cy="84" r="1.8" fill="#FFF"/>
+                                <circle cx="98" cy="86" r="5.5" fill="#3D5242"/>
+                                <circle cx="96.5" cy="84" r="1.8" fill="#FFF"/>
+                                <path d="M72 98 Q80 106 88 98" stroke="#3D5242" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                            </g>
+                            <g class="face face-focus">
+                                <path d="M55 88 Q62 82 69 88" stroke="#3D5242" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                                <path d="M91 88 Q98 82 105 88" stroke="#3D5242" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                                <path d="M73 100 Q80 105 87 100" stroke="#3D5242" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            </g>
+                            <g class="face face-distracted">
+                                <circle cx="62" cy="86" r="5" fill="#3D5242"/>
+                                <circle cx="98" cy="86" r="5" fill="#3D5242"/>
+                                <path d="M54 78 L68 81" stroke="#3D5242" stroke-width="2.8" stroke-linecap="round"/>
+                                <path d="M106 78 L92 81" stroke="#3D5242" stroke-width="2.8" stroke-linecap="round"/>
+                                <circle cx="80" cy="100" r="4.5" fill="#F0A88C"/>
+                            </g>
+                            <g class="face face-celebrate">
+                                <path d="M54 88 Q62 79 70 88" stroke="#3D5242" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                                <path d="M90 88 Q98 79 106 88" stroke="#3D5242" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                                <path d="M70 96 Q80 112 90 96 Z" fill="#F29F85"/>
+                            </g>
+                            <ellipse cx="38" cy="105" rx="7" ry="11" transform="rotate(24 38 105)" fill="#FFFDF9" stroke="#D2E4D4" stroke-width="2.5"/>
+                            <ellipse cx="122" cy="105" rx="7" ry="11" transform="rotate(-24 122 105)" fill="#FFFDF9" stroke="#D2E4D4" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Vòng nhịp thở & Đồng hồ -->
+                <div class="timer-stage">
+                    <div class="breath-ring ring-outer" id="ring-outer"></div>
+                    <div class="breath-ring ring-inner" id="ring-inner"></div>
+                    <div class="timer-circle">
+                        <div class="timer-digits" id="timer-display">15:00</div>
+                        <div class="breath-guide" id="breath-guide">Sẵn sàng tĩnh tâm</div>
+                    </div>
+                </div>
+
+                <!-- Câu hỏi tự đối thoại xuất hiện khi chạy -->
+                <div class="reflection-box hidden" id="reflection-box">
+                    <span class="reflection-tag">💭 Câu hỏi tự đối thoại</span>
+                    <p id="reflection-text"></p>
+                </div>
+
+                <!-- Bảng cài đặt thời gian + nhạc + khóa -->
+                <div class="setup-panel" id="setup-panel">
+                    <div class="setup-block">
+                        <label class="block-title">1. Chọn thời gian bất kỳ</label>
+                        <div class="preset-times">
+                            <button type="button" class="chip-btn quick-chip" onclick="selectPresetTime(1, this)">⚡ 1p thử nhanh</button>
+                            <button type="button" class="chip-btn" onclick="selectPresetTime(5, this)">5 phút</button>
+                            <button type="button" class="chip-btn" onclick="selectPresetTime(10, this)">10 phút</button>
+                            <button type="button" class="chip-btn active" onclick="selectPresetTime(15, this)">15 phút</button>
+                            <button type="button" class="chip-btn" onclick="selectPresetTime(30, this)">30 phút</button>
+                            <button type="button" class="chip-btn" onclick="selectPresetTime(60, this)">1 giờ</button>
+                        </div>
+                        <div class="custom-time-row">
+                            <span>Hoặc tự nhập số phút cậu muốn:</span>
+                            <div class="custom-input-box">
+                                <input type="number" id="custom-minutes" min="1" max="180" value="15" aria-label="Số phút tùy chọn">
+                                <span>phút</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setup-block">
+                        <div class="block-header-row">
+                            <label class="block-title">2. Chọn bản nhạc thư giãn</label>
+                            <button type="button" class="soft-pill-btn" id="preview-music-btn" onclick="togglePreviewMusic()">🔊 Nghe thử</button>
+                        </div>
+                        <div class="music-grid" id="music-grid"></div>
+                        <div class="volume-row">
+                            <span>🔈 Âm lượng</span>
+                            <input type="range" id="volume-slider" min="0" max="100" value="55">
+                            <span id="volume-percent">55%</span>
+                        </div>
+                    </div>
+
+                    <div class="lock-box">
+                        <label class="switch">
+                            <input type="checkbox" id="strict-lock-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <div>
+                            <strong>Bật lá chắn không thoát trang</strong>
+                            <p>Mở toàn màn hình, cảnh báo nếu đóng tab và Bé Mầm sẽ nhắc ngay nếu cậu chuyển sang trang web khác.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thanh nhạc gọn trong lúc chạy -->
+                <div class="focus-audio-bar hidden" id="focus-audio-bar">
+                    <span id="playing-track-name">🌧️ Mưa Rơi Ngoài Hiên</span>
+                    <div class="focus-audio-btns">
+                        <button type="button" class="mini-pill-btn" id="mute-btn" onclick="toggleMuteDuringFocus()">🔊 Tắt tiếng</button>
+                        <button type="button" class="mini-pill-btn" onclick="nextReflectionPrompt()">✨ Đổi câu hỏi</button>
+                    </div>
+                </div>
+
+                <!-- Nút Bắt đầu / Giữ 3s để dừng -->
+                <div class="action-row">
+                    <button type="button" class="primary-btn" id="start-btn" onclick="startSilenceSession()">
+                        🌱 Bắt Đầu Khoảng Lặng
+                    </button>
+                    <button type="button" class="hold-stop-btn hidden" id="hold-stop-btn">
+                        <span class="hold-fill" id="hold-progress"></span>
+                        <span class="hold-text">Giữ 3 giây để kết thúc sớm</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             MỤC 2: GÓC TÂM TƯ KHÔNG PHÁN XÉT (ANONYMOUS SAFE SPACE)
+             ================================================================= -->
+        <section id="confess-section" class="main-section">
+            <div class="hero-intro">
+                <span class="cute-pill">💌 Không Gian An Toàn • 0% Phán Xét</span>
+                <h1>Góc Trút Bầu Tâm Sự Không Phán Xét</h1>
+                <p>Ở đây không có điểm số, không có đúng sai và không ai chê trách cậu. Cứ thả những điều nặng lòng xuống nhé — luôn có người lắng nghe cậu.</p>
+            </div>
+
+            <div class="safe-pledge-banner">
+                <span>🛡️ <strong>Ẩn danh hoàn toàn</strong></span>
+                <span>•</span>
+                <span>🚫 <strong>Không bình luận phán xét</strong></span>
+                <span>•</span>
+                <span>🫂 <strong>Chỉ có những cái ôm đồng cảm</strong></span>
+            </div>
+
+            <div class="cute-card confess-composer">
+                <div class="composer-top">
+                    <div class="alias-preview">
+                        <span class="alias-avatar" id="confess-avatar">☁️</span>
+                        <div>
+                            <small>Biệt danh ẩn danh của cậu</small>
+                            <div class="alias-input-wrap">
+                                <input type="text" id="confess-alias" maxlength="24" value="Đám Mây Nhỏ" aria-label="Biệt danh ẩn danh">
+                                <button type="button" class="icon-refresh-btn" onclick="randomizeConfessIdentity()" title="Đổi biệt danh ngẫu nhiên">🎲</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="privacy-toggle-group">
+                        <button type="button" class="scope-btn active" id="scope-public-btn" onclick="setConfessPrivacy(false)">
+                            🌍 Gửi lên Vườn Lắng Nghe
+                        </button>
+                        <button type="button" class="scope-btn" id="scope-private-btn" onclick="setConfessPrivacy(true)">
+                            🔒 Giữ riêng cho mình
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mood-selector" id="mood-selector"></div>
+
+                <textarea id="confess-text" rows="4" maxlength="600" placeholder="Hôm nay có chuyện gì làm cậu thấy mệt, chênh vênh hay chưa thể nói với ai không? Cứ viết ra hết ở đây nhé..."></textarea>
+
+                <div class="composer-footer">
+                    <span class="char-counter"><span id="confess-char-count">0</span>/600 ký tự</span>
+                    <button type="button" class="primary-btn small-primary" onclick="submitConfession()">
+                        💌 Gửi Tâm Tư Dịu Nhẹ
+                    </button>
+                </div>
+
+                <div class="comfort-reply hidden" id="comfort-reply">
+                    <span class="comfort-icon">🌱</span>
+                    <div>
+                        <strong>Bé Mầm nhắn nhỏ với cậu:</strong>
+                        <p id="comfort-reply-text"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-bar" id="confess-filter-bar">
+                <button class="filter-btn active" onclick="filterConfessions('all', this)">✨ Tất cả tâm tư</button>
+                <button class="filter-btn" onclick="filterConfessions('mine-private', this)">🔒 Góc riêng của mình</button>
+                <button class="filter-btn" onclick="filterConfessions('ap-luc', this)">📚 Áp lực học tập</button>
+                <button class="filter-btn" onclick="filterConfessions('qua-tai', this)">📱 Quá tải mạng xã hội</button>
+                <button class="filter-btn" onclick="filterConfessions('co-don', this)">☁️ Cô đơn</button>
+                <button class="filter-btn" onclick="filterConfessions('chong-chenh', this)">🌧️ Chông chênh</button>
+                <button class="filter-btn" onclick="filterConfessions('tho-nhe', this)">🌿 Thở nhẹ</button>
+            </div>
+
+            <div class="confess-wall" id="confess-wall"></div>
+        </section>
+
+        <!-- =================================================================
+             MỤC 3: BẢNG XẾP HẠNG "VƯỜN MẦM TĨNH LẶNG"
+             ================================================================= -->
+        <section id="leaderboard-section" class="main-section">
+            <div class="hero-intro">
+                <span class="cute-pill">🏆 Bảng Vàng Ươm Mầm Khoảng Lặng</span>
+                <h1>Bảng Xếp Hạng Những Tâm Hồn Tĩnh Tâm</h1>
+                <p>Mỗi phút cậu rời xa màn hình để lắng nghe chính mình sẽ ươm thêm mầm xanh. Hoàn thành 1 phiên Khoảng Lặng để tên cậu tỏa sáng trên bảng xếp hạng nhé!</p>
+            </div>
+
+            <div class="cute-card profile-card">
+                <div class="profile-left">
+                    <button type="button" class="profile-avatar-btn" id="profile-avatar-btn" onclick="cycleProfileAvatar()" title="Bấm để đổi icon dễ thương">🌱</button>
+                    <div class="profile-meta">
+                        <div class="profile-name-row">
+                            <input type="text" id="profile-name-input" maxlength="22" placeholder="Nhập biệt danh của cậu...">
+                            <button type="button" class="soft-pill-btn" onclick="saveProfileName()">Lưu tên</button>
+                        </div>
+                        <span class="rank-title-badge" id="user-rank-title">🌱 Hạt Giống Tĩnh Lặng</span>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-box">
+                        <strong id="stat-minutes">0</strong>
+                        <span>Phút tĩnh lặng</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong id="stat-sessions">0</strong>
+                        <span>Phiên hoàn thành</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong id="stat-sprouts">0</strong>
+                        <span>Mầm xanh 🌱</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="podium-wrap" id="podium-wrap"></div>
+
+            <div class="cute-card leaderboard-list-card">
+                <div class="list-header">
+                    <h3>🌿 Bảng Xếp Hạng Đầy Đủ</h3>
+                    <span class="sync-badge" id="sync-status-badge">💾 Lưu trên thiết bị</span>
+                </div>
+                <div class="leaderboard-rows" id="leaderboard-rows"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             MỤC 4: GÓC SẢN PHẨM (KHÔNG GIỚI HẠN SỐ LƯỢNG)
+             ================================================================= -->
+        <section id="products-section" class="main-section">
+            <div class="hero-intro">
+                <span class="cute-pill">🎨 Triển Lãm Dự Án 11A13</span>
+                <h1>Không Gian Sản Phẩm Dự Án</h1>
+                <p>Khám phá trọn bộ bài nghiên cứu, video, podcast, brochure, poster, truyện tranh 4-koma và sổ tay nhật ký chữa lành của tụi mình.</p>
+            </div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterProducts('all', this)">✨ Tất cả</button>
+                <button class="filter-btn" onclick="filterProducts('post', this)">📝 Bài đăng</button>
+                <button class="filter-btn" onclick="filterProducts('video', this)">🎬 Video &amp; Podcast</button>
+                <button class="filter-btn" onclick="filterProducts('brochure', this)">📖 Brochure</button>
+                <button class="filter-btn" onclick="filterProducts('poster', this)">🖼️ Poster</button>
+                <button class="filter-btn" onclick="filterProducts('comic', this)">🎨 Truyện 4-koma</button>
+                <button class="filter-btn" onclick="filterProducts('journal', this)">📓 Sổ nhật ký</button>
+            </div>
+
+            <div class="products-grid" id="products-grid"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+        <p>🌿 <strong>Tắt Tiếng Thế Giới, Bật Tiếng Chính Mình</strong> — Dự án Ngữ văn 11A13</p>
+        <small>Một nhịp dừng ngoài kia • Vạn thấu hiểu bên trong</small>
+    </footer>
+
+    <!-- MODAL NHẮC NHỞ KHI RỜI TRANG -->
+    <div class="modal-overlay hidden" id="distraction-modal">
+        <div class="modal-card">
+            <div class="modal-emoji">😤🌱</div>
+            <h2>Bé Mầm phát hiện cậu vừa đi lạc!</h2>
+            <p id="distraction-msg">Cậu vừa rời khỏi không gian Khoảng Lặng một chút rồi kìa. Quay lại để tiếp tục lắng nghe chính mình nhé!</p>
+            <button type="button" class="primary-btn" onclick="returnToSanctuary()">Quay lại cùng Bé Mầm</button>
+        </div>
+    </div>
+
+    <!-- MODAL CHÚC MỪNG HOÀN THÀNH + CỘNG ĐIỂM XẾP HẠNG -->
+    <div class="modal-overlay hidden" id="complete-modal">
+        <div class="modal-card">
+            <div class="modal-emoji">🎉🌿✨</div>
+            <h2>Tuyệt vời quá đi thôi!</h2>
+            <p id="complete-summary"></p>
+            <div class="reward-chip" id="complete-reward">+15 phút tĩnh lặng • +2 Mầm Xanh 🌱</div>
+            <div class="modal-btn-row">
+                <button type="button" class="soft-pill-btn" onclick="goToLeaderboardAfterComplete()">🏆 Xem Bảng Xếp Hạng</button>
+                <button type="button" class="primary-btn small-primary" onclick="goToConfessAfterComplete()">💌 Ghi lại tâm tư</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ĐỌC BÀI ĐĂNG (PHONG CÁCH SỔ TAY) -->
+    <div class="modal-overlay hidden" id="article-modal" onclick="closeModalOnBackdrop(event, 'article-modal')">
+        <div class="modal-card modal-notebook">
+            <button class="modal-close" onclick="closeModal('article-modal')" aria-label="Đóng">✕</button>
+            <span class="cute-pill" id="article-badge">Bài đăng</span>
+            <h2 id="article-title"></h2>
+            <div class="article-meta" id="article-date"></div>
+            <div class="article-body" id="article-body"></div>
+        </div>
+    </div>
+
+    <!-- MODAL PHÓNG TO ẤN PHẨM -->
+    <div class="modal-overlay hidden" id="lightbox-modal" onclick="closeModalOnBackdrop(event, 'lightbox-modal')">
+        <div class="modal-card modal-lightbox">
+            <button class="modal-close" onclick="closeModal('lightbox-modal')" aria-label="Đóng">✕</button>
+            <div class="lightbox-head">
+                <span class="cute-pill" id="lightbox-badge">Ấn phẩm</span>
+                <h3 id="lightbox-title"></h3>
+            </div>
+            <div class="lightbox-img-box">
+                <img id="lightbox-img" src="" alt="Chi tiết ấn phẩm">
+            </div>
+            <p id="lightbox-desc" class="lightbox-desc"></p>
+            <a id="lightbox-download" class="primary-btn small-primary hidden" href="#" target="_blank" rel="noopener">📥 Mở / Tải bản đầy đủ</a>
+        </div>
+    </div>
+
+    <!-- Hộp thông báo nhỏ (Toast) -->
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="data.js"></script>
+    <script src="audio-engine.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

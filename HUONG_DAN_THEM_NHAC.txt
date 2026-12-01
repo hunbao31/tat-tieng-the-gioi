@@ -1,0 +1,3 @@
+Ban co the bo cac file nhac .mp3 thu gian vao thu muc nay (vi du: piano.mp3, lofi.mp3),
+sau do khai bao trong file data.js -> muc MUSIC_TRACKS voi type: 'audio' va src: 'assets/music/ten-file.mp3'.
+Mac dinh website da co san 4 khong gian am thanh tu tao bang Web Audio API chay ngay khong can file mp3.
